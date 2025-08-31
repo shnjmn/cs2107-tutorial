@@ -85,25 +85,25 @@ def attack_2enc(ptxt: int, ctxt: int) -> List[Tuple[int, int]]:
 
     Complexity: O(2^n) instead of O(2^2n) brute force
     """
-    forward_map = defaultdict(set)  # intermediate -> {k1}
-    backward_map = defaultdict(set)  # intermediate -> {k2}
+    map_fwd = defaultdict(set)  # intermediate -> {k1}
+    map_bwd = defaultdict(set)  # intermediate -> {k2}
 
     # Forward direction: compute E_k1(M) for all k1
     for k1 in range(256):
-        intermediate = TinyCipher(k1).encrypt(ptxt)
-        forward_map[intermediate].add(k1)
+        mid = TinyCipher(k1).encrypt(ptxt)
+        map_fwd[mid].add(k1)
 
     # Backward direction: compute D_k2(C) for all k2
     for k2 in range(256):
-        intermediate = TinyCipher(k2).decrypt(ctxt)
-        backward_map[intermediate].add(k2)
+        mid = TinyCipher(k2).decrypt(ctxt)
+        map_bwd[mid].add(k2)
 
     # Find collisions in the middle
     candidates = []
-    common_intermediates = forward_map.keys() & backward_map.keys()
+    common_intermediates = map_fwd.keys() & map_bwd.keys()
 
-    for intermediate in common_intermediates:
-        for k1, k2 in product(forward_map[intermediate], backward_map[intermediate]):
+    for mid in common_intermediates:
+        for k1, k2 in product(map_fwd[mid], map_bwd[mid]):
             candidates.append((k1, k2))
 
     return candidates
@@ -119,29 +119,29 @@ def attack_4enc(ptxt: int, ctxt: int) -> List[Tuple[int, int, int, int]]:
 
     Complexity: O(2^2n) instead of O(2^4n) brute force
     """
-    forward_map = defaultdict(set)  # intermediate -> {(k1, k2)}
-    backward_map = defaultdict(set)  # intermediate -> {(k3, k4)}
+    map_fwd = defaultdict(set)  # intermediate -> {(k1, k2)}
+    map_bwd = defaultdict(set)  # intermediate -> {(k3, k4)}
 
     # Forward: compute first two encryptions
     for k1 in range(256):
-        first_enc = TinyCipher(k1).encrypt(ptxt)
+        c1 = TinyCipher(k1).encrypt(ptxt)
         for k2 in range(256):
-            intermediate = TinyCipher(k2).encrypt(first_enc)
-            forward_map[intermediate].add((k1, k2))
+            mid = TinyCipher(k2).encrypt(c1)
+            map_fwd[mid].add((k1, k2))
 
     # Backward: compute last two decryptions
     for k4 in range(256):
-        first_dec = TinyCipher(k4).decrypt(ctxt)
+        r1 = TinyCipher(k4).decrypt(ctxt)
         for k3 in range(256):
-            intermediate = TinyCipher(k3).decrypt(first_dec)
-            backward_map[intermediate].add((k3, k4))
+            mid = TinyCipher(k3).decrypt(r1)
+            map_bwd[mid].add((k3, k4))
 
     # Find collisions
     candidates = []
-    common_intermediates = forward_map.keys() & backward_map.keys()
+    common_intermediates = map_fwd.keys() & map_bwd.keys()
 
-    for intermediate in common_intermediates:
-        for fwd, bwd in product(forward_map[intermediate], backward_map[intermediate]):
+    for mid in common_intermediates:
+        for fwd, bwd in product(map_fwd[mid], map_bwd[mid]):
             candidates.append((*fwd, *bwd))
 
     return candidates
