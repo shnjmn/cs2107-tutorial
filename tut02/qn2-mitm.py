@@ -141,10 +141,8 @@ def attack_4enc(ptxt: int, ctxt: int) -> List[Tuple[int, int, int, int]]:
     common_intermediates = forward_map.keys() & backward_map.keys()
 
     for intermediate in common_intermediates:
-        for (k1, k2), (k3, k4) in product(
-            forward_map[intermediate], backward_map[intermediate]
-        ):
-            candidates.append((k1, k2, k3, k4))
+        for fwd, bwd in product(forward_map[intermediate], backward_map[intermediate]):
+            candidates.append((*fwd, *bwd))
 
     return candidates
 
