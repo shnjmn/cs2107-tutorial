@@ -5,7 +5,7 @@ from Crypto.Util.Padding import pad, unpad
 
 class PaddingOracle:
     def __init__(self):
-        self.key = get_random_bytes(16)
+        self.key = get_random_bytes(AES.key_size[0])
 
     def encrypt(self, plaintext):
         iv = get_random_bytes(AES.block_size)
