@@ -1,9 +1,10 @@
 from datetime import datetime
 from enum import Enum
-from random import choice, random, seed, shuffle, randint
+from os import urandom
+from random import choice, randint, seed
+
 from Crypto.Cipher import AES
 from rich import print
-from os import urandom
 
 seed(urandom(64))
 
