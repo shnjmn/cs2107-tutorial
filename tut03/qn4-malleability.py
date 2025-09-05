@@ -1,7 +1,8 @@
 from os import urandom
 from random import randint, seed
-from Crypto.Util.strxor import strxor
+
 from Crypto.Cipher import AES
+from Crypto.Util.strxor import strxor
 
 seed(urandom(64))
 key = urandom(16)
