@@ -14,7 +14,8 @@ ptxt = "U{:05d} gives U{:05d} $1000 dollars".format(
 ctxt = AES.new(key, AES.MODE_CTR, nonce=nonce).encrypt(ptxt.encode())
 
 mask = strxor(
-    b"Uxxxxx gives Uxxxxx $1000 dollars", b"Uxxxxx gives Uxxxxx $9999 dollars"
+    b"Uxxxxx gives Uxxxxx $1000 dollars",
+    b"Uxxxxx gives Uxxxxx $9999 dollars",
 )
 new_ctxt = strxor(ctxt, mask)
 
