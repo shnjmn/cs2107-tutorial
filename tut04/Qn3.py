@@ -49,7 +49,7 @@ def worker(smin, smax, v, c):
         rtext = AES.new(k, AES.MODE_CBC, iv=v).decrypt(c)
         try:
             rtext = unpad(rtext, AES.block_size)
-            print(" ".join((x1.hex(), k.hex(), rtext)), flush=True)
+            print((x1.hex(), k.hex(), rtext), flush=True)
         except (ValueError, UnicodeDecodeError):
             pass
 
