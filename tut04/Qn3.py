@@ -2,10 +2,13 @@
 import multiprocessing as mp
 import random
 from os import urandom
-
+from string import printable
 from Crypto.Cipher import AES
 from Crypto.Hash import SHA1
 from Crypto.Util.Padding import pad, unpad
+
+
+CHARSET = set(b for b in printable.encode())
 
 
 class PRNG:
@@ -49,7 +52,12 @@ def worker(smin, smax, v, c):
         rtext = AES.new(k, AES.MODE_CBC, iv=v).decrypt(c)
         try:
             rtext = unpad(rtext, AES.block_size)
-            print((x1.hex(), k.hex(), rtext), flush=True)
+
+            if all(b in CHARSET for b in rtext):
+                print((x1.hex(), rtext), flush=True)
+            else:
+                print((x1.hex(), "<non-printable>"), flush=True)
+
         except (ValueError, UnicodeDecodeError):
             pass
 
