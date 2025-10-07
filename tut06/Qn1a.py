@@ -59,11 +59,11 @@ if __name__ == "__main__":
     """.strip()
 
     n, v, c, t = encrypt(k1, k2, msg)
-    new_c = (c[0], c[2], c[1], *c[3:])  # swap blocks 1 and 2
-    new_t = (t[0], t[2], t[1], *t[3:])  # swap tags 1 and 2
+    new_c = [c[0], c[2], c[1], *c[3:]]  # swap blocks 1 and 2
+    new_t = [t[0], t[2], t[1], *t[3:]]  # swap tags 1 and 2
 
     try:
-        new_msg = decrypt(k1, k2, n, v, new_c, list(new_t))
+        new_msg = decrypt(k1, k2, n, v, new_c, new_t)
         print("Decryption succeeded (this should not happen!)")
         print(f"Decrypted message: {new_msg}")
     except ValueError as e:
