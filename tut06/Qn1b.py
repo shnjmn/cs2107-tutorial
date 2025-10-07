@@ -48,8 +48,8 @@ if __name__ == "__main__":
     for i in range(1024):
         msg = get_random_bytes(1020)
 
-        # The attacker only conducts the attack if the second last block is
-        # forms a valid padding.
+        # The attacker only conducts the attack if the second last block forms a
+        # valid padding.
         try:
             unpad(split(msg)[-2], AES.block_size)
         except ValueError:
