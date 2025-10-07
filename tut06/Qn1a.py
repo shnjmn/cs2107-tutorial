@@ -19,7 +19,7 @@ def encrypt(k1, k2, msg):
     ctxt = AES.new(k1, AES.MODE_CBC, iv=v).encrypt(ptxt)
     ctxt_blocks = split(ctxt)
 
-    ptxt_blocks = split(msg) + [n]
+    ptxt_blocks = split(ptxt) + [n]
     tag_blocks = [HMAC.new(k2, block, SHA256).digest() for block in ptxt_blocks]
 
     return (n, v, ctxt_blocks, tag_blocks)
@@ -29,7 +29,7 @@ def decrypt(k1, k2, n, v, c, t):
     # step 1
     ctxt = b"".join(c)
     ptxt = AES.new(k1, AES.MODE_CBC, v).decrypt(ctxt)
-    ptxt = unpad(ptxt, AES.block_size)
+    msg = unpad(ptxt, AES.block_size)
 
     print("DECRYPTED", " ".join(b.hex() for b in split(ptxt)[:4]), "...")
 
@@ -42,7 +42,7 @@ def decrypt(k1, k2, n, v, c, t):
         if tag != HMAC.new(k2, block, SHA256).digest():
             raise ValueError(f"Invalid tag for block {idx}")
 
-    return ptxt
+    return msg
 
 
 if __name__ == "__main__":
@@ -59,6 +59,7 @@ if __name__ == "__main__":
     """.strip().encode()
 
     n, v, c, t = encrypt(k1, k2, msg)
+
     new_c = [c[0], c[2], c[1], *c[3:]]  # swap blocks 1 and 2
     new_t = [t[0], t[2], t[1], *t[3:]]  # swap tags 1 and 2
 
