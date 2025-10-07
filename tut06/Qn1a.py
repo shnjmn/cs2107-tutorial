@@ -10,7 +10,7 @@ def split(data, block_size=AES.block_size):
 
 
 def encrypt(k1, k2, msg):
-    ptxt = pad(msg.encode(), AES.block_size)
+    ptxt = pad(msg, AES.block_size)
     n = long_to_bytes(len(ptxt) // AES.block_size, AES.block_size)
     v = get_random_bytes(AES.block_size)
 
@@ -19,7 +19,7 @@ def encrypt(k1, k2, msg):
     ctxt = AES.new(k1, AES.MODE_CBC, iv=v).encrypt(ptxt)
     ctxt_blocks = split(ctxt)
 
-    ptxt_blocks = split(msg.encode()) + [n]
+    ptxt_blocks = split(msg) + [n]
     tag_blocks = [HMAC.new(k2, block, SHA256).digest() for block in ptxt_blocks]
 
     return (n, v, ctxt_blocks, tag_blocks)
@@ -42,7 +42,7 @@ def decrypt(k1, k2, n, v, c, t):
         if tag != HMAC.new(k2, block, SHA256).digest():
             raise ValueError(f"Invalid tag for block {idx}")
 
-    return ptxt.decode()
+    return ptxt
 
 
 if __name__ == "__main__":
@@ -56,7 +56,7 @@ if __name__ == "__main__":
     consequat.  Duis aute irure dolor in reprehenderit in voluptate velit esse
     cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat
     non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-    """.strip()
+    """.strip().encode()
 
     n, v, c, t = encrypt(k1, k2, msg)
     new_c = [c[0], c[2], c[1], *c[3:]]  # swap blocks 1 and 2
