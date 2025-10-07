@@ -1,5 +1,5 @@
-from Crypto.Hash import HMAC, SHA256
 from Crypto.Cipher import AES
+from Crypto.Hash import HMAC, SHA256
 from Crypto.Util.Padding import pad
 
 source = "tux.bmp"
