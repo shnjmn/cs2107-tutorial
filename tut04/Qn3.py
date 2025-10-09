@@ -3,10 +3,10 @@ import multiprocessing as mp
 import random
 from os import urandom
 from string import printable
+
 from Crypto.Cipher import AES
 from Crypto.Hash import SHA1
 from Crypto.Util.Padding import pad, unpad
-
 
 CHARSET = set(b for b in printable.encode())
 
