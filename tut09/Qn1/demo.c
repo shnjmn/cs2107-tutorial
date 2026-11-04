@@ -10,9 +10,9 @@ void prev_func() {
 }
 
 void next_func() {
-  unsigned char arr[32];
+  unsigned char arr[16];
   fprintf(stderr, "arr = %p\n", arr);
-  for (int i = 0; i < 32; i++)
+  for (int i = 0; i < 16; i++)
     printf("%c", arr[i]);
 }
 
