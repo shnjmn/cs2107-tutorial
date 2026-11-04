@@ -1,13 +1,10 @@
+EXECUTABLES = main main.fix
+CFLAGS = -Og
 
-main: main.o
-	gcc -Og -o $@ $^
+all: $(EXECUTABLES)
 
-main.fix : main.fix.o
-	gcc -Og -o $@ $^
+%.o: %.c
 
-perf: perf.o
-	gcc -Og -o $@ $^
-
-test: main main.fix perf
-	./perf main > /dev/null
-	./perf main.fix > /dev/null
+.PHONY: clean
+clean:
+	rm -f *.o $(EXECUTABLES)
