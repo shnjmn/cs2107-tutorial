@@ -3,16 +3,21 @@
 
 void prev_func() {
   unsigned char key[16];
+  unsigned char iv[16];
+
   fprintf(stderr, "key = %p\n", key);
-  strncpy((char *)key, "0123456789abcdef", 16);
+  fprintf(stderr, "iv  = %p\n", iv);
+
+  strncpy((char *)key, "0123456701234567", 16);
+  strncpy((char *)iv, "abcdefghabcdefgh", 16);
 
   // do something with key
 }
 
 void next_func() {
-  unsigned char arr[16];
+  unsigned char arr[32];
   fprintf(stderr, "arr = %p\n", arr);
-  for (int i = 0; i < 16; i++)
+  for (int i = 0; i < 32; i++)
     printf("%c", arr[i]);
 }
 
