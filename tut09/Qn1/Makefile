@@ -1,4 +1,4 @@
-EXECUTABLES = main main.fix
+EXECUTABLES = main demo main.fix
 CFLAGS = -Og
 
 all: $(EXECUTABLES)
