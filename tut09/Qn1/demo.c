@@ -2,8 +2,8 @@
 #include <string.h>
 
 void prev_func() {
-  unsigned char key[16];
-  unsigned char iv[16];
+  volatile unsigned char key[16];
+  volatile unsigned char iv[16];
 
   fprintf(stderr, "key = %p\n", key);
   fprintf(stderr, "iv  = %p\n", iv);
@@ -15,7 +15,7 @@ void prev_func() {
 }
 
 void next_func() {
-  unsigned char arr[32];
+  volatile unsigned char arr[32];
   fprintf(stderr, "arr = %p\n", arr);
   for (int i = 0; i < 32; i++)
     printf("%c", arr[i]);
